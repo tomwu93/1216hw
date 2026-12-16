@@ -209,6 +209,30 @@ print(f"3. 去除重複註冊: {after_exact_dedup_count} -> {q7_final_members} (
 print(f"臺北市會員數 (Q8): {q8_taipei_members}")
 
 # ==========================================
+# 1-4 資料字典：clean_members
+# ==========================================
+data_dict_md = """### 1-4 資料字典：clean_members
+
+| 欄位 | 中文名稱 | 型別 | 格式／值域 | 必填 | 範例 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| member_id | 會員編號 | TEXT | M + 6 碼數字（STD-06 補零至 6 碼；表頭慣例 M + 5 碼） | ✔ | M000001 |
+| name | 會員姓名 | TEXT | 去除前後空白之字串 | ✘ | 林小美 |
+| gender | 性別 | TEXT | STD-04：M、F、U | ✔ | F |
+| birthday | 出生日期 | TEXT | STD-03：YYYY-MM-DD，無效日期為空值 | ✘ | 1992-08-15 |
+| phone | 手機號碼 | TEXT | STD-01：09 開頭共 10 碼數字，無效為空值 | ✘ | 0912345678 |
+| email | 電子信箱 | TEXT | STD-02：小寫標準 Email 格式，無效為空值 | ✘ | mei@example.com |
+| city | 居住城市 | TEXT | STD-05：六都正式名稱或 未知 | ✔ | 臺北市 |
+| join_date | 入會日期 | TEXT | STD-03：YYYY-MM-DD | ✘ | 2025-03-01 |
+| member_level | 會員等級 | TEXT | 一般、銀卡、金卡 | ✔ | 一般 |
+"""
+
+print("\n=== [1-4 資料字典：clean_members] ===")
+print(data_dict_md)
+
+with open("work/data_dictionary_level1.md", "w", encoding="utf-8") as f:
+    f.write(data_dict_md) 
+    
+# ==========================================
 # 1-5 城市會員與營業門市分析
 # ==========================================
 print("\n=== [1-5 城市會員與營業門市分析] ===")
